@@ -1,8 +1,0 @@
-
-<odoo>
-    <record id="model_training_service" model="ir.model">
-        <field name="name">Training Service</field>
-        <field name="model">training.service</field>
-        <field name="state">manual</field>
-    </record>
-</odoo>
