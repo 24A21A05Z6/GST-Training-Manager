@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GST Training Manager</title>
+    <style>
+       body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: #f9f9f9;
+        }
+
+        /* Preview-safe container */
+        .preview-container {
+            width: 100%;       
+            height: 100%;
+            overflow: hidden;    
+            margin: 20px auto;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+            background: #fff;
+        }
+
+        .content {
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1, h2 {
+            color: #875A7B;
+            margin: 10px 0;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-top: 10px;
+            object-fit: contain;  /* ensures image scales properly */
+        }
+
+        ul {
+            padding-left: 20px;
+            text-align: left;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>GST Training Manager</h1>
+    <p>
+        <strong>GST Training Manager</strong> is an Odoo module designed for training institutes and coaching centers
+        to manage courses, participants, and invoicing with full <strong>Indian GST compliance</strong>.
+    </p>
+
+    <!-- Menu -->
+    <div class="section">
+        <h2>Application Menu</h2>
+        <p>GST Training Manager menu integrated into the Odoo backend.</p>
+        <img src="menu_gst_training_manager.png" alt="GST Training Manager Menu">
+    </div>
+
+    <!-- Key Features -->
+    <div class="section">
+        <h2>Key Features</h2>
+        <ul>
+            <li>Training company configuration with GST validation</li>
+            <li>Automatic GST enforcement based on turnover</li>
+            <li>Shared course management across all users</li>
+            <li>Create new courses if not available</li>
+            <li>Online and Offline training support</li>
+            <li>Automatic GST calculation and tax breakup</li>
+            <li>GST and course-wise reports</li>
+        </ul>
+    </div>
+
+    <!-- Training Services List -->
+    <div class="section">
+        <h2>Training Services</h2>
+        <p>List view of training services with GST calculation details.</p>
+        <img src="training_services_list.png" alt="Training Services List">
+    </div>
+
+    <!-- Training Service Form -->
+    <div class="section">
+        <h2>Training Service Form</h2>
+        <p>Training service configuration with automatic GST computation.</p>
+        <img src="training_service_form.png" alt="Training Service Form">
+    </div>
+
+    <!-- Training Companies List -->
+    <div class="section">
+        <h2>Training Companies</h2>
+        <p>List of training companies with GST applicability and turnover.</p>
+        <img src="training_companies_list.png" alt="Training Companies List">
+    </div>
+
+    <!-- Training Company Form -->
+    <div class="section">
+        <h2>Training Company Configuration</h2>
+        <p>Configure company details, GST number, exemption, and turnover.</p>
+        <img src="training_company_form.png" alt="Training Company Form">
+    </div>
+
+    <!-- GST Exempt Invoice -->
+    <div class="section">
+        <h2>GST Exempt Invoice</h2>
+        <p>Invoice generated when GST exemption is applied.</p>
+        <img src="gst_exempt_training_invoice.png" alt="GST Exempt Training Invoice">
+    </div>
+
+    <!-- GST Taxable Invoice -->
+    <div class="section">
+        <h2>GST Taxable Invoice</h2>
+        <p>GST-enabled invoice with proper tax breakup.</p>
+        <img src="gst_taxable_training_invoice.png" alt="GST Taxable Training Invoice">
+    </div>
+
+    <!-- GST Validation -->
+    <div class="section">
+        <h2>GST Validation</h2>
+        <p>System validation when GST is mandatory but not configured.</p>
+        <img src="gst_validation_error.png" alt="GST Validation Error">
+    </div>
+
+    <!-- Technical Info -->
+    <div class="section">
+        <h2>Technical Information</h2>
+        <ul>
+            <li>Platform: Odoo</li>
+            <li>Backend: Python</li>
+            <li>Database: PostgreSQL</li>
+            <li>Views: XML</li>
+        </ul>
+    </div>
+
+    <!-- License -->
+    <div class="section">
+        <h2>License</h2>
+        <p>This module is licensed under the <strong>GNU Lesser General Public License v3 (LGPL-3)</strong>.</p>
+    </div>
+
+    <!-- Author -->
+    <div class="section">
+        <h2>Author</h2>
+        <p>Developed by <strong>Ketharaju Divya</strong></p>
+    </div>
+
+</div>
+
+</body>
+</html>

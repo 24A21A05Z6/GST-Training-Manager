@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="training_invoice_template">
+        <t t-call="web.external_layout">
+            <main class="page" style="font-family:Arial, sans-serif; font-size:12px; color:#333;">
+                <t t-foreach="docs" t-as="o">
+
+                    <!-- HEADER -->
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                        <div>
+                            <img t-if="o.trainer_id.logo"
+                                 t-att-src="'data:image/png;base64,%s' % o.trainer_id.logo"
+                                 style="max-height:80px;"/>
+                        </div>
+                        <div style="text-align:right;">
+                            <h2 style="margin:0; color:#1f4fd8;" t-esc="o.trainer_id.name"/>
+                            <p t-if="o.trainer_id.gst_required and o.trainer_id.gst_number">
+                                <strong>GSTIN:</strong> <span t-esc="o.trainer_id.gst_number"/>
+                            </p>
+                            <p t-if="o.trainer_id.pan_number">
+                                <strong>PAN:</strong> <span t-esc="o.trainer_id.pan_number"/>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- INVOICE DETAILS -->
+                    <div style="border:1px solid #ccc; border-radius:6px; margin-bottom:14px;">
+                        <table width="100%" style="border-collapse:collapse;">
+                            <tr style="background:#e8f0ff;">
+                                <th colspan="2" style="border:1px solid #ccc; padding:8px;">Invoice To</th>
+                                <th colspan="2" style="border:1px solid #ccc; padding:8px;">Invoice Details</th>
+                            </tr>
+                            <tr>
+                                <td style="border:1px solid #ccc; padding:8px;"><strong>Name</strong></td>
+                                <td style="border:1px solid #ccc; padding:8px;" t-esc="o.customer_display_name"/>
+                                <td style="border:1px solid #ccc; padding:8px;"><strong>Invoice No</strong></td>
+                                <td style="border:1px solid #ccc; padding:8px;" t-esc="o.invoice_number or 'Draft'"/>
+                            </tr>
+                            <tr>
+                                <td style="border:1px solid #ccc; padding:8px;"><strong>State</strong></td>
+                                <td style="border:1px solid #ccc; padding:8px;" t-esc="o.customer_state_id.name"/>
+                                <td style="border:1px solid #ccc; padding:8px;"><strong>Invoice Date</strong></td>
+                                <td style="border:1px solid #ccc; padding:8px;" t-esc="o.invoice_raised_date"/>
+                            </tr>
+                            <tr>
+                                <td style="border:1px solid #ccc; padding:8px;"><strong>Email</strong></td>
+                                <td style="border:1px solid #ccc; padding:8px;" t-esc="o.email"/>
+                                <td style="border:1px solid #ccc; padding:8px;"><strong>Training Date</strong></td>
+                                <td style="border:1px solid #ccc; padding:8px;" t-esc="o.training_date"/>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- TRAINING DETAILS -->
+                    <div style="border:1px solid #ccc; border-radius:6px; margin-bottom:14px;">
+                        <table width="100%" style="border-collapse:collapse;">
+                            <thead>
+                                <tr style="background:#e8f0ff;">
+                                    <th style="border:1px solid #ccc; padding:8px;">Training Name</th>
+                                    <th style="border:1px solid #ccc; padding:8px;">Training Type</th>
+                                    <th style="border:1px solid #ccc; padding:8px;">Fee (₹)</th>
+                                    <th style="border:1px solid #ccc; padding:8px;">SAC</th>
+                                    <th style="border:1px solid #ccc; padding:8px;">GST %</th>
+                                    <th style="border:1px solid #ccc; padding:8px;">GST (₹)</th>
+                                    <th style="border:1px solid #ccc; padding:8px;">Total (₹)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="border:1px solid #ccc; padding:8px;" t-esc="o.training_course_id.name"/>
+                                    
+                                    <!-- DISPLAY HUMAN-READABLE TRAINING TYPE -->
+                                    <td style="border:1px solid #ccc; padding:8px;">
+                                        <t t-if="o._fields['training_type'].type == 'selection'">
+                                            <t t-esc="dict(o._fields['training_type'].selection).get(o.training_type) or o.training_type"/>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-esc="o.training_type"/>
+                                        </t>
+                                    </td>
+
+                                    <td style="border:1px solid #ccc; padding:8px;" t-esc="o.fee_amount"/>
+                                    <td style="border:1px solid #ccc; padding:8px;" t-esc="o.sac_code or '-'"/>
+                                    <td style="border:1px solid #ccc; padding:8px;">
+                                        <t t-esc="o.gst_rate if o.gst_applicable else 0"/>
+                                    </td>
+                                    <td style="border:1px solid #ccc; padding:8px;">
+                                        <t t-esc="o.gst_amount if o.gst_applicable else 0.00"/>
+                                    </td>
+                                    <td style="border:1px solid #ccc; padding:8px;" t-esc="o.total_amount"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- TOTAL -->
+                    <div style="width:40%; margin-left:auto; margin-top:10px;">
+                        <p t-if="o.gst_applicable">
+                            <strong>GST Amount:</strong> ₹ <span t-esc="o.gst_amount"/>
+                        </p>
+                        <p>
+                            <strong>Total Amount:</strong> ₹ <strong><span t-esc="o.total_amount"/></strong>
+                        </p>
+                    </div>
+
+                    <!-- SIGNATURE -->
+                    <div style="margin-top:40px; text-align:right;">
+                        <div style="width:220px; border-top:1px solid #000; padding-top:6px;">
+                            Authorized Signatory
+                        </div>
+                    </div>
+
+                </t>
+            </main>
+        </t>
+    </template>
+</odoo>
+
+
+
+
+
+
+
+
