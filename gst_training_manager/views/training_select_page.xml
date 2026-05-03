@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Website Training Search Page -->
+    <template id="training_select_page" name="Training Course Search Page">
+        <t t-call="website.layout">
+            <div class="container mt-4">
+
+                <!-- Page Title -->
+                <div class="row mb-3">
+                    <div class="col-12">
+                        <h2 class="text-center">Select Training Course</h2>
+                    </div>
+                </div>
+
+                <!-- Search Form -->
+                <div class="row mb-4">
+                    <div class="col-md-6 offset-md-3">
+                        <form method="get" action="/select_training">
+                            <input type="text"
+                                   name="q"
+                                   t-att-value="query"
+                                   placeholder="Type j / java / sap / python"
+                                   class="form-control form-control-lg"/>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Training Results -->
+                <div class="row">
+                    <div class="col-md-8 offset-md-2">
+                        <ul class="list-group">
+                            <t t-if="trainings">
+                                <t t-foreach="trainings" t-as="course">
+                                    <li class="list-group-item">
+                                        <t t-esc="course.name"/>
+                                    </li>
+                                </t>
+                            </t>
+                            <t t-else="">
+                                <li class="list-group-item text-muted text-center">
+                                    No courses found
+                                </li>
+                            </t>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </t>
+    </template>
+
+</odoo>

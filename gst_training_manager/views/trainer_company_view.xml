@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- ============================= -->
+    <!-- LIST VIEW -->
+    <!-- ============================= -->
+    <record id="view_training_company_tree" model="ir.ui.view">
+        <field name="name">training.company.tree</field>
+        <field name="model">training.company</field>
+        <field name="arch" type="xml">
+            <list string="Training Companies"
+                  decoration-success="not gst_required"
+                  decoration-info="gst_required">
+                <field name="name"/>
+                <field name="training_type"/>
+                <field name="is_government" />
+                <field name="active"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="annual_turnover"/>
+                <field name="gst_required" />
+                <field name="gst_exempt" />
+            </list>
+        </field>
+    </record>
+
+    <!-- ============================= -->
+    <!-- FORM VIEW -->
+    <!-- ============================= -->
+    <record id="view_training_company_form" model="ir.ui.view">
+        <field name="name">training.company.form</field>
+        <field name="model">training.company</field>
+        <field name="arch" type="xml">
+            <form string="Training Company">
+                <sheet>
+                    <!-- Top section: Company info and logo -->
+                    <group>
+                        <group>
+                            <field name="name" string="Company Name"/>
+                            <field name="training_type" string="Training Type"/>
+                            <field name="is_government" string="Government / PSU / Govt-funded?"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="logo" widget="image" class="oe_avatar"/>
+                        </group>
+                    </group>
+
+                    <!-- Contact Info -->
+                    <group col="2" string="Contact Information">
+                        <group>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                        <group>
+                            <field name="website"/>
+                        </group>
+                    </group>
+
+                    <!-- Address Info -->
+                    <group col="2" string="Address">
+                        <group>
+                            <field name="street"/>
+                            <field name="street2"/>
+                            <field name="city"/>
+                            <field name="zip"/>
+                        </group>
+                        <group>
+                            <field name="state_id"/>
+                            <field name="country_id"/>
+                        </group>
+                    </group>
+
+                    <!-- Finance / GST -->
+                    <group col="2" string="Finance / GST">
+                        <group>
+                            <field name="annual_turnover"/>
+                            <field name="gst_threshold" readonly="1"/>
+                            <field name="gst_exempt" readonly="1"/>
+                            <field name="gst_required" readonly="1" widget="boolean_toggle"/>
+                        </group>
+                        <group>
+                            <field name="gst_number" widget="char"
+                                    decoration-success="not gst_exempt"
+                                    decoration-info="gst_required"/>
+                            <field name="pan_number"/>
+                        </group>
+                    </group>
+
+                    <!-- Warning Note (Odoo 19 compatible) -->
+                    <group colspan="2">
+                        <div class="o_form_label o_form_label_warning">
+                            GST Number is mandatory if turnover exceeds threshold and company is taxable
+                        </div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================= -->
+    <!-- SEARCH VIEW (NAME ONLY) -->
+    <!-- ============================= -->
+    <record id="view_training_company_search" model="ir.ui.view">
+        <field name="name">training.company.search</field>
+        <field name="model">training.company</field>
+        <field name="arch" type="xml">
+            <search string="Training Companies">
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    
+</odoo>
+
+
+
+
+
+
+
+
